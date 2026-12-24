@@ -53,6 +53,27 @@ function findProp(properties, names) {
   for (const name of names) if (normalized[name.trim().toLowerCase()]) return normalized[name.trim().toLowerCase()];
   return null;
 }
+function propRating(prop) {
+  if (!prop) return 0;
+  if (prop.type === "number") return Number(prop.number) || 0;
+  let value = "";
+  if (prop.type === "select") value = prop.select?.name || "";
+  else if (prop.type === "status") value = prop.status?.name || "";
+  else if (prop.type === "multi_select") value = (prop.multi_select || []).map(x => x.name).join(" ");
+  else if (prop.type === "rich_text") value = plain(prop.rich_text);
+  else if (prop.type === "title") value = plain(prop.title);
+  else if (prop.type === "formula") value = propText(prop.formula?.[prop.formula?.type]);
+  else if (prop.type === "rollup") {
+    const v = prop.rollup?.[prop.rollup?.type];
+    value = Array.isArray(v) ? v.map(propText).join(" ") : propText(v);
+  }
+  const text = String(value).trim();
+  const numeric = Number(text);
+  if (text && Number.isFinite(numeric)) return numeric;
+  const fullStars = (text.match(/[★⭐]/gu) || []).length;
+  const halfStars = (text.match(/[½⯪]/gu) || []).length;
+  return Math.min(5, fullStars + halfStars * 0.5);
+}
 function blockText(block) {
   if (block.type === "divider") return "\uE000HWIDEO_DIVIDER\uE001";
   const data = block[block.type];
@@ -120,7 +141,7 @@ const records = await Promise.all(pages.map(async (page) => {
   const genre = propText(p["장르"]);
   const year = Number(propText(p["공개 연도"])) || "";
   const status = propText(p["감상 상태"]);
-  const rating = Number(propText(findProp(p, ["별점", "평점", "rating"]))) || 0;
+  const rating = propRating(findProp(p, ["별점", "평점", "rating", "별점 (5점)", "평가"]));
   const poster = propText(p["포스터"]) || propText(p["포스터 URL"]);
   const note = propText(p["한 줄 평"]);
   const date = propText(p["감상 날짜"]) || (year ? String(year) : "MY COLLECTION");
