@@ -52,3 +52,10 @@ footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px s
 .date-menu button:hover{background:#f0efeb}
 .filters #dateValue{max-width:140px;min-width:112px}
 @media(max-width:700px){.shelf-arrow{opacity:1;width:30px;height:30px}.date-filter{flex-wrap:wrap}.filters #dateValue{max-width:100%}}
+
+.note-table-wrap{max-width:100%;overflow-x:auto;margin:14px 0 18px;border:1px solid #e7e5df;border-radius:10px;background:rgba(255,255,255,.72);box-shadow:0 4px 14px rgba(25,25,25,.045)}
+.note-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.65;color:#45443f}
+.note-table td,.note-table th{padding:9px 11px;text-align:left;vertical-align:top;border-right:1px solid #e7e5df;border-bottom:1px solid #e7e5df;min-width:76px}
+.note-table tr:last-child td,.note-table tr:last-child th{border-bottom:0}
+.note-table td:last-child,.note-table th:last-child{border-right:0}
+.note-table th{font-weight:700;background:rgba(245,244,239,.88);color:#262521}
