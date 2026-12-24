@@ -96,6 +96,7 @@ const records = await Promise.all(pages.map(async (page) => {
   return {
     title, kind, genre, year, status, rating, poster, note,
     date: String(date).slice(0, 10),
+    dateWatched: propText(p["감상 날짜"]) ? String(propText(p["감상 날짜"])).slice(0, 10) : "",
     longNote: body,
     country: propText(p["국가"]),
     director: propText(p["감독"]),
