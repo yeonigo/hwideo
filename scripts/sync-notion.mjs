@@ -71,8 +71,9 @@ function propRating(prop) {
   const numeric = Number(text);
   if (text && Number.isFinite(numeric)) return numeric;
   const fullStars = (text.match(/[★⭐]/gu) || []).length;
+  const hollowStars = (text.match(/[☆]/gu) || []).length;
   const halfStars = (text.match(/[½⯪]/gu) || []).length;
-  return Math.min(5, fullStars + halfStars * 0.5);
+  return Math.min(5, fullStars + (hollowStars + halfStars) * 0.5);
 }
 function blockText(block) {
   if (block.type === "divider") return "\uE000HWIDEO_DIVIDER\uE001";
