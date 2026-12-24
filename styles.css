@@ -25,7 +25,7 @@ main{max-width:1180px;margin:auto;padding:0 18px 25px}.section{margin:24px 0 34p
 .empty{color:#77736c;text-align:center;padding:45px;border:1px dashed #d7d2c8;border-radius:12px}
 footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#99948b;font-size:9px;letter-spacing:.12em;font-weight:600}
 .modal{display:none;position:fixed;inset:0;z-index:20;place-items:center;padding:20px}.modal.open{display:grid}.shade{position:absolute;inset:0;background:#101010b8;backdrop-filter:blur(8px)}
-.detail{position:relative;width:min(720px,100%);display:grid;grid-template-columns:.75fr 1.25fr;background:#fff;border:1px solid #e7e4de;border-radius:18px;overflow:hidden;box-shadow:0 25px 80px #0003;animation:appear .3s}
+.detail{position:relative;width:min(920px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr);align-items:start;background:#fff;border:1px solid #e7e4de;border-radius:18px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c5bc transparent;box-shadow:0 25px 80px #0003;animation:appear .3s}
 .close{position:absolute;right:12px;top:9px;border:0;background:#f3f2ef;width:32px;height:32px;border-radius:50%;font-size:23px;line-height:1;cursor:pointer;color:#333}
 .art{min-height:320px;background:#f0eee9;display:grid;place-items:center;padding:18px}.art img{max-width:100%;max-height:360px;object-fit:contain;border-radius:5px}
 .placeholder{width:100%;height:270px;border:1px solid #d7d2c8;border-radius:8px;display:grid;place-content:center;text-align:center;color:#555;background:#e8e5de;font-weight:700;font-size:22px;padding:12px}
@@ -59,3 +59,7 @@ footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px s
 .note-table tr:last-child td,.note-table tr:last-child th{border-bottom:0}
 .note-table td:last-child,.note-table th:last-child{border-right:0}
 .note-table th{font-weight:700;background:rgba(245,244,239,.88);color:#262521}
+
+/* Keep long detail content inside the viewport and scroll within the dialog */
+.detail{scroll-padding:16px}.detail::-webkit-scrollbar{width:8px}.detail::-webkit-scrollbar-thumb{background:#c9c5bc;border:2px solid #fff;border-radius:8px}.art{align-self:start;min-width:0}.copy{min-width:0;overflow-wrap:anywhere}.note-table-wrap{max-width:100%}
+@media(max-width:700px){.detail{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}}
