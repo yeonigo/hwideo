@@ -19,7 +19,7 @@ main{max-width:1180px;margin:auto;padding:0 18px 25px}.section{margin:24px 0 34p
 .tape-brand{position:absolute;top:13px;left:0;right:0;text-align:center;font-size:6px;letter-spacing:.16em;font-weight:800;color:#c9c9c5;z-index:1}
 .tape-title{writing-mode:vertical-rl;font-family:Pretendard,-apple-system,sans-serif;font-size:11px;font-weight:650;letter-spacing:-.04em;line-height:1.15;max-height:104px;overflow:hidden;text-align:center;padding:8px 0 5px;text-shadow:none;z-index:1}
 .year{position:absolute;bottom:7px;font-size:8px;color:#bdbdb8;letter-spacing:.03em}
-.tape:hover,.tape:focus{transform:translateY(-17px) scale(1.07);filter:brightness(1.22);z-index:3;outline:2px solid #e8d8c5;outline-offset:1px}
+.tape:hover,.tape:focus{transform:translateY(-17px) scale(1.07);filter:brightness(1.12);z-index:3;outline:none;box-shadow:0 9px 18px #21160f66,2px 0 4px #0008,inset 0 0 0 1px #ffffff12}
 .tape.pulled{animation:pullout .55s cubic-bezier(.2,.8,.2,1) forwards;z-index:8}
 @keyframes pullout{0%{transform:translateY(0)}45%{transform:translateY(-35px) translateX(12px) rotate(3deg) scale(1.14)}100%{transform:translateY(-18px) scale(1.1)}}
 .empty{color:#77736c;text-align:center;padding:45px;border:1px dashed #d7d2c8;border-radius:12px}
