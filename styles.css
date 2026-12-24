@@ -63,3 +63,5 @@ footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px s
 /* Keep long detail content inside the viewport and scroll within the dialog */
 .detail{scroll-padding:16px}.detail::-webkit-scrollbar{width:8px}.detail::-webkit-scrollbar-thumb{background:#c9c5bc;border:2px solid #fff;border-radius:8px}.art{align-self:start;min-width:0}.copy{min-width:0;overflow-wrap:anywhere}.note-table-wrap{max-width:100%}
 @media(max-width:700px){.detail{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}}
+
+.shelf-arrow[hidden]{display:none!important}
