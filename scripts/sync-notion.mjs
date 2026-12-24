@@ -88,7 +88,7 @@ const records = await Promise.all(pages.map(async (page) => {
   const year = Number(propText(p["공개 연도"])) || "";
   const status = propText(p["감상 상태"]);
   const rating = Number(propText(p["별점"])) || 0;
-  const poster = propText(p["포스터 URL"]);
+  const poster = propText(p["포스터"]) || propText(p["포스터 URL"]);
   const note = propText(p["한 줄 평"]);
   const date = propText(p["감상 날짜"]) || (year ? String(year) : "MY COLLECTION");
   const body = await getPageText(page.id);
