@@ -161,3 +161,5 @@ footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px s
 .credit-row span{color:#99948b;font-weight:600}
 .credit-row strong{color:#55514b;font-weight:550;overflow-wrap:anywhere}
 #rating{font-size:13px;letter-spacing:1px;color:#a47a32}
+
+.filter-button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;line-height:1;vertical-align:middle}.filter-button span{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;line-height:1;font-size:16px;position:relative;top:-1px;flex:none}
