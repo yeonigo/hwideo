@@ -50,23 +50,42 @@ function blockText(block) {
   if (block.type === "child_page") return data.title || "";
   return "";
 }
-async function getPageText(pageId) {
-  const lines = [];
+async function getBlockChildren(blockId) {
+  const blocks = [];
   let cursor;
   do {
     const query = new URLSearchParams({ page_size: "100" });
     if (cursor) query.set("start_cursor", cursor);
-    const result = await notion(`blocks/${pageId}/children?${query}`);
-    for (const block of result.results || []) {
-      const value = blockText(block);
-      if (value) lines.push(value);
-      if (block.has_children) {
-        const nested = await getPageText(block.id);
-        if (nested) lines.push(nested);
-      }
-    }
+    const result = await notion(`blocks/${blockId}/children?${query}`);
+    blocks.push(...(result.results || []));
     cursor = result.has_more ? result.next_cursor : null;
   } while (cursor);
+  return blocks;
+}
+async function getPageText(pageId) {
+  const lines = [];
+  const blocks = await getBlockChildren(pageId);
+  for (const block of blocks) {
+    if (block.type === "table") {
+      const tableRows = await getBlockChildren(block.id);
+      const rows = tableRows
+        .filter(row => row.type === "table_row")
+        .map(row => (row.table_row.cells || []).map(cell => plain(cell)));
+      if (rows.length) {
+        lines.push("\uE002HWIDEO_TABLE_START\uE003" + JSON.stringify({
+          rows,
+          hasColumnHeader: Boolean(block.table?.has_column_header)
+        }) + "\uE002HWIDEO_TABLE_END\uE003");
+      }
+      continue;
+    }
+    const value = blockText(block);
+    if (value) lines.push(value);
+    if (block.has_children) {
+      const nested = await getPageText(block.id);
+      if (nested) lines.push(nested);
+    }
+  }
   return lines.join("\n");
 }
 
