@@ -34,11 +34,24 @@ function propText(prop) {
   if (prop.type === "url") return prop.url || "";
   if (prop.type === "number") return prop.number ?? "";
   if (prop.type === "date") return prop.date?.start || "";
+  if (prop.type === "checkbox") return prop.checkbox ? "true" : "";
+  if (prop.type === "formula") return propText(prop.formula?.[prop.formula?.type]);
+  if (prop.type === "rollup") {
+    const value = prop.rollup?.[prop.rollup?.type];
+    if (Array.isArray(value)) return value.map(propText).filter(Boolean).join(" · ");
+    return propText(value);
+  }
   if (prop.type === "files") {
     const file = prop.files?.[0];
     return file?.external?.url || file?.file?.url || "";
   }
   return "";
+}
+function findProp(properties, names) {
+  for (const name of names) if (properties[name]) return properties[name];
+  const normalized = Object.fromEntries(Object.entries(properties).map(([key, value]) => [key.trim().toLowerCase(), value]));
+  for (const name of names) if (normalized[name.trim().toLowerCase()]) return normalized[name.trim().toLowerCase()];
+  return null;
 }
 function blockText(block) {
   if (block.type === "divider") return "\uE000HWIDEO_DIVIDER\uE001";
@@ -107,7 +120,7 @@ const records = await Promise.all(pages.map(async (page) => {
   const genre = propText(p["장르"]);
   const year = Number(propText(p["공개 연도"])) || "";
   const status = propText(p["감상 상태"]);
-  const rating = Number(propText(p["별점"])) || 0;
+  const rating = Number(propText(findProp(p, ["별점", "평점", "rating"]))) || 0;
   const poster = propText(p["포스터"]) || propText(p["포스터 URL"]);
   const note = propText(p["한 줄 평"]);
   const date = propText(p["감상 날짜"]) || (year ? String(year) : "MY COLLECTION");
@@ -117,9 +130,9 @@ const records = await Promise.all(pages.map(async (page) => {
     date: String(date).slice(0, 10),
     dateWatched: propText(p["감상 날짜"]) ? String(propText(p["감상 날짜"])).slice(0, 10) : "",
     longNote: body,
-    country: propText(p["국가"]),
-    director: propText(p["감독"]),
-    writer: propText(p["극본"]),
+    country: propText(findProp(p, ["국가", "제작 국가", "country"])),
+    director: propText(findProp(p, ["감독", "연출", "director"])),
+    writer: propText(findProp(p, ["극본", "작가", "writer"])),
     url: page.url,
   };
 })).then(items => items.filter(item => item.title));
