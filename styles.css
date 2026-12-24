@@ -163,3 +163,27 @@ footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px s
 #rating{font-size:13px;letter-spacing:1px;color:#a47a32}
 
 .filter-button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;line-height:1;vertical-align:middle}.filter-button span{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;line-height:1;font-size:16px;position:relative;top:-1px;flex:none}
+
+/* Use a geometric chevron instead of the baseline-sensitive text glyph */
+.filter-button span{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:12px !important;
+  height:12px !important;
+  flex:0 0 12px !important;
+  position:relative !important;
+  top:0 !important;
+  font-size:0 !important;
+  line-height:0 !important;
+}
+.filter-button span::after{
+  content:"";
+  display:block;
+  width:8px;
+  height:8px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:translateY(-2px) rotate(45deg);
+  box-sizing:border-box;
+}
