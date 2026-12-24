@@ -155,3 +155,9 @@ footer{max-width:1180px;margin:10px auto 30px;padding:15px 18px;border-top:1px s
   }
   .detail .copy{height:100%;min-height:0;overflow-y:auto}
 }
+
+.credits{display:grid;gap:7px;margin:16px 0 12px;padding:14px 0;border-top:1px solid #e9e6df;border-bottom:1px solid #e9e6df}
+.credit-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;font-size:13px;line-height:1.6}
+.credit-row span{color:#99948b;font-weight:600}
+.credit-row strong{color:#55514b;font-weight:550;overflow-wrap:anywhere}
+#rating{font-size:13px;letter-spacing:1px;color:#a47a32}
