@@ -41,6 +41,7 @@ function propText(prop) {
   return "";
 }
 function blockText(block) {
+  if (block.type === "divider") return "\uE000HWIDEO_DIVIDER\uE001";
   const data = block[block.type];
   if (!data) return "";
   if (data.rich_text) return plain(data.rich_text);
